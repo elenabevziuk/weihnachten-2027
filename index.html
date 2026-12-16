@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frohe Weihnachten 2027</title>
+<meta name="description" content="Elena wünscht frohe Weihnachten! Schüttle die Schneekugel und hol dir deinen Wunsch für 2027.">
+<meta property="og:title" content="Frohe Weihnachten! Ein Gruß von Elena">
+<meta property="og:description" content="Schüttle die Schneekugel und hol dir deinen persönlichen Wunsch für 2027.">
+<meta name="theme-color" content="#0a1628">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Manrope:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#f2c36b;--gold2:#ffe2a3;--snow:#f4f8ff;--ink:#dbe6f5;--mute:#9fb3cf;--red:#d4473f}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{min-height:100%;background:radial-gradient(120% 80% at 50% 0%,#1d3d6b 0%,#0e2140 45%,#060d1a 100%) #0a1628;color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100%;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
+ padding:calc(env(safe-area-inset-top,0px) + 22px) max(5vw,16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 22px) max(5vw,16px,env(safe-area-inset-left,0px));max-width:640px;margin:0 auto;gap:6px}
+h1{font:600 clamp(36px,10vw,52px)/1.05 "Playfair Display",Georgia,serif;color:var(--snow);text-shadow:0 2px 24px rgba(242,195,107,.25)}
+h1 em{display:block;font-style:italic;font-weight:500;font-size:.5em;color:var(--gold);margin-bottom:6px;letter-spacing:.01em}
+.lead{margin-top:12px;color:var(--ink);font-size:16px;max-width:30em;transition:opacity .5s,max-height .6s;max-height:12em;overflow:hidden}
+.sig{font:clamp(30px,8vw,38px)/1 "Great Vibes",cursive;color:var(--gold)}
+.lead .sig{display:block;margin-top:8px}
+.started .stage{width:min(82vw,48vh,420px)}
+.revealed .stage{width:min(62vw,32vh,320px)}
+@media(min-width:900px){.revealed .stage{width:min(42vh,380px)}}
+.started .lead{opacity:0;max-height:0;margin:0}
+.stage{position:relative;width:min(70vw,36vh,340px);transition:width .7s cubic-bezier(.2,.8,.2,1);aspect-ratio:300/360;flex:none;cursor:pointer;margin-block:8px;touch-action:manipulation}
+.globe{position:absolute;inset:0;transform-origin:50% 85%}
+.globe svg{width:100%;height:100%;display:block;overflow:visible}
+#flakes{position:absolute;left:7.333%;top:6.111%;width:85.333%;height:71.111%;border-radius:50%;pointer-events:none}
+.glass{position:absolute;left:7.333%;top:6.111%;width:85.333%;height:71.111%;border-radius:50%;pointer-events:none;
+ background:radial-gradient(38% 30% at 30% 24%,rgba(255,255,255,.38),rgba(255,255,255,0) 70%),radial-gradient(70% 70% at 50% 50%,rgba(255,255,255,0) 72%,rgba(190,220,255,.22) 96%,rgba(255,255,255,.5) 100%)}
+.halo{position:absolute;left:-12%;right:-12%;top:-8%;bottom:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(242,195,107,.22),rgba(242,195,107,0));pointer-events:none}
+.shaking .globe{animation:shake .9s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{0%,100%{transform:none}12%{transform:translateX(-14px) rotate(-7deg)}28%{transform:translateX(13px) rotate(6deg)}44%{transform:translateX(-10px) rotate(-5deg)}60%{transform:translateX(8px) rotate(4deg)}76%{transform:translateX(-4px) rotate(-2deg)}90%{transform:translateX(2px) rotate(1deg)}}
+.bottom{width:100%;min-height:150px;display:grid;place-items:center;position:relative}
+.bottom>*{grid-area:1/1}
+button{font:600 17px/1 Manrope,system-ui,sans-serif;border:0;border-radius:999px;cursor:pointer;min-height:54px;padding:0 30px;transition:transform .15s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.go{background:linear-gradient(180deg,#ffd98a,#e9ae48);color:#2a1a05;box-shadow:0 10px 30px rgba(242,180,80,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.go small{display:block;font-weight:400;font-size:13px;margin-top:4px;opacity:.75}
+.go.big{padding:16px 34px;min-height:auto}
+.hint p{font:500 italic clamp(24px,6.5vw,30px)/1.15 "Playfair Display",Georgia,serif;color:var(--snow)}
+.hint span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
+.hint .phone{display:inline-block;width:26px;height:42px;border:2.5px solid var(--gold);border-radius:7px;margin-bottom:12px;animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(-16deg)}70%{transform:rotate(14deg)}78%{transform:rotate(-10deg)}86%{transform:rotate(6deg)}}
+.card{width:100%;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,226,163,.35);border-radius:24px;padding:22px 22px 18px;
+ box-shadow:0 20px 50px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transform:translateY(24px) scale(.96);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.card.on{opacity:1;transform:none;pointer-events:auto}
+.card .lbl{color:var(--gold);font-size:14px;font-weight:600}
+.card q{display:block;quotes:none;margin:10px 0 6px;font:500 italic clamp(20px,5.4vw,25px)/1.3 "Playfair Display",Georgia,serif;color:var(--snow)}
+.card .row{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
+.again{background:rgba(255,255,255,.1);color:var(--snow);min-height:44px;padding:0 18px;font-size:15px;border:1px solid rgba(255,255,255,.2)}
+[hidden]{display:none!important}
+.fade{animation:fin .6s both}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.shaking .globe,.hint .phone{animation:none}.card{transition:opacity .3s}}
+@media(max-height:700px){.lead{font-size:15px}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main id="app">
+  <header>
+    <h1><em>Ein Gruß von Elena</em>Frohe Weihnachten!</h1>
+    <p class="lead">Liebe Freunde aus unserem Deutschkurs, in diese Kugel habe ich für jeden von euch einen kleinen Wunsch für 2027 gezaubert.<span class="sig">Eure Elena</span></p>
+  </header>
+
+  <div class="stage" id="stage" role="button" tabindex="0" aria-label="Schneekugel schütteln">
+    <div class="halo"></div>
+    <div class="globe">
+      <svg viewBox="0 0 300 360" aria-hidden="true">
+        <defs>
+          <clipPath id="ball"><circle cx="150" cy="150" r="128"/></clipPath>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a52"/><stop offset="1" stop-color="#3a6aa3"/></linearGradient>
+          <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c7d8ee"/></linearGradient>
+          <linearGradient id="baseG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a1f1b"/><stop offset=".35" stop-color="#a63a32"/><stop offset=".6" stop-color="#8c2d27"/><stop offset="1" stop-color="#4a1714"/></linearGradient>
+          <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a6a22"/><stop offset=".4" stop-color="#ffe2a3"/><stop offset=".7" stop-color="#e2a948"/><stop offset="1" stop-color="#8a5c1c"/></linearGradient>
+          <radialGradient id="win"><stop offset="0" stop-color="#fff1c2"/><stop offset="1" stop-color="#ffb84a"/></radialGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffcf6e" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf6e" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- base shadow -->
+        <ellipse cx="150" cy="344" rx="128" ry="12" fill="#000" opacity=".35"/>
+        <g clip-path="url(#ball)">
+          <rect x="0" y="0" width="300" height="300" fill="url(#skyG)"/>
+          <g fill="#fff"><circle cx="70" cy="70" r="1.4"/><circle cx="110" cy="48" r="1"/><circle cx="200" cy="60" r="1.3"/><circle cx="230" cy="100" r="1"/><circle cx="90" cy="110" r="1"/><circle cx="170" cy="40" r=".9"/></g>
+          <circle cx="212" cy="78" r="16" fill="#fff6dc"/><circle cx="219" cy="73" r="14" fill="#1a3a68"/>
+          <!-- far hill -->
+          <path d="M0 210 Q70 170 150 195 T300 185 V300 H0Z" fill="#a9c2e2"/>
+          <g fill="#2b5a6e" opacity=".7"><path d="M52 200 l10 -26 l10 26z"/><path d="M228 192 l9 -22 l9 22z"/><path d="M245 196 l7 -16 l7 16z"/></g>
+          <!-- near hill -->
+          <path d="M0 232 Q80 196 160 214 T300 222 V300 H0Z" fill="url(#hill)"/>
+          <!-- house -->
+          <ellipse cx="172" cy="200" rx="40" ry="30" fill="url(#glow)"/>
+          <rect x="148" y="186" width="48" height="34" fill="#7a2f26"/>
+          <rect x="172" y="186" width="24" height="34" fill="#5f231d"/>
+          <path d="M142 189 L172 162 L202 189 Z" fill="#3d1915"/>
+          <path d="M140 190 Q156 172 172 160 Q188 172 204 190 Q196 186 188 188 Q180 183 172 186 Q164 182 156 188 Q148 185 140 190Z" fill="#fff"/>
+          <rect x="184" y="160" width="8" height="16" fill="#5f231d"/><rect x="182" y="157" width="12" height="5" rx="2" fill="#fff"/>
+          <rect x="155" y="196" width="12" height="12" rx="1.5" fill="url(#win)"/>
+          <rect x="178" y="198" width="10" height="22" rx="1.5" fill="#3d1915"/>
+          <path d="M146 220 Q172 214 198 220 L198 224 H146Z" fill="#fff"/>
+          <!-- trees -->
+          <g>
+            <path d="M96 214 L118 214 L107 178Z" fill="#1d4a3a"/><path d="M93 196 L121 196 L107 160Z" fill="#245c47"/><path d="M96 178 L118 178 L107 146Z" fill="#2c6b52"/>
+            <path d="M107 146 L101 166 Q107 162 113 166Z" fill="#fff"/><path d="M107 160 L97 186 Q103 180 108 184 Q113 180 117 186Z" fill="#fff" opacity=".9"/>
+            <rect x="104" y="214" width="6" height="8" fill="#4a2e1c"/>
+            <circle cx="107" cy="144" r="3" fill="#ffd98a"/>
+            <circle cx="101" cy="190" r="2.2" fill="#d4473f"/><circle cx="114" cy="200" r="2.2" fill="#ffd98a"/><circle cx="109" cy="172" r="2" fill="#d4473f"/>
+          </g>
+          <g>
+            <path d="M224 224 L244 224 L234 192Z" fill="#1d4a3a"/><path d="M222 206 L246 206 L234 174Z" fill="#245c47"/>
+            <path d="M234 174 L226 194 Q234 189 242 194Z" fill="#fff"/>
+            <rect x="231" y="224" width="5" height="6" fill="#4a2e1c"/>
+          </g>
+          <g>
+            <path d="M58 232 L74 232 L66 208Z" fill="#245c47"/><path d="M66 208 L60 222 Q66 218 72 222Z" fill="#fff"/>
+          </g>
+          <!-- snowman -->
+          <g>
+            <circle cx="138" cy="246" r="12" fill="#fff"/><circle cx="138" cy="246" r="12" fill="#c7d8ee" opacity=".5" clip-path="inset(0 0 0 50%)"/>
+            <circle cx="138" cy="228" r="8.5" fill="#fff"/>
+            <path d="M131 223 h14 v-2 h-3 v-8 h-8 v8 h-3z" fill="#1b1b22"/>
+            <path d="M138 229 l7 2 l-7 1z" fill="#ef8a2c"/>
+            <circle cx="135.5" cy="226" r="1" fill="#1b1b22"/><circle cx="140.5" cy="226" r="1" fill="#1b1b22"/>
+            <path d="M130 234 q8 4 16 0 l0 3 q-8 4 -16 0z" fill="#d4473f"/><path d="M143 235 l3 9 l-4 0 l-2 -8z" fill="#b53a33"/>
+          </g>
+          <!-- foreground snow -->
+          <path d="M0 262 Q90 236 170 252 T300 250 V300 H0Z" fill="#f4f8ff"/>
+        </g>
+        <!-- rim -->
+        <circle cx="150" cy="150" r="128" fill="none" stroke="rgba(220,235,255,.35)" stroke-width="2"/>
+        <!-- base -->
+        <path d="M58 262 Q150 284 242 262 L262 330 Q150 352 38 330 Z" fill="url(#baseG)"/>
+        <path d="M52 262 Q150 290 248 262 Q150 276 52 262Z" fill="url(#goldG)"/>
+        <path d="M42 322 Q150 344 258 322 L262 330 Q150 352 38 330Z" fill="url(#goldG)"/>
+        <rect x="112" y="290" width="76" height="26" rx="5" fill="url(#goldG)"/>
+        <rect x="115" y="293" width="70" height="20" rx="3.5" fill="#5a1f1b"/>
+        <text x="150" y="308.5" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="15" font-weight="600" fill="#ffe2a3" letter-spacing="2">2027</text>
+      </svg>
+      <canvas id="flakes"></canvas>
+      <div class="glass"></div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <button class="go big" id="go">Meinen Wunsch holen<small>Tippe hier, dann schüttle dein Handy</small></button>
+    <div class="hint" id="hint" hidden>
+      <i class="phone"></i>
+      <p>Schüttle dein Handy!</p>
+      <span>…oder tippe einfach auf die Kugel</span>
+    </div>
+    <div class="card" id="card" aria-live="polite">
+      <div class="lbl">Dein Wunsch für 2027</div>
+      <q id="wish"></q>
+      <div class="row">
+        <span class="sig">Eure Elena</span>
+        <button class="again" id="again">Noch einmal schütteln</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+const WISHES=[
+"2027 sprichst du so fließend Deutsch, dass du sogar Briefe vom Amt mit einem Lächeln liest.",
+"Möge jeder Tag im neuen Jahr dir einen Grund zum Lächeln schenken.",
+"Der, die oder das? 2027 weißt du es einfach – ganz ohne nachzudenken.",
+"Ein Jahr voller Gesundheit, Wärme und lieber Menschen an deiner Seite.",
+"Du machst eine wunderschöne Reise, von der du noch lange erzählen wirst.",
+"Alle Termine klappen, und in deinem Briefkasten liegen nur gute Nachrichten.",
+"Deine Träume kommen 2027 ein großes Stück näher – vielleicht werden sie sogar wahr.",
+"Neue Freunde, neue Ideen und viel Mut: Das neue Jahr bringt dir alles davon.",
+"Deine Prüfung wird ein voller Erfolg – und danach feiern wir zusammen!",
+"2027 findest du eine Arbeit, die dir richtig Freude macht.",
+"Möge dein Zuhause immer warm sein und dein Kühlschrank immer voll.",
+"Du fängst etwas Neues an, und es gelingt dir besser, als du denkst.",
+"Weniger Stress, mehr Kaffee und Kuchen mit lieben Menschen.",
+"Ein Jahr, in dem du stolz auf dich bist – und das ganz zu Recht.",
+"Deine Züge fahren 2027 immer pünktlich. Na gut … fast immer!",
+"Das Glück findet dich – sogar an ganz normalen Montagen.",
+"Du entdeckst ein neues Hobby, das dich jeden Tag ein bisschen glücklicher macht.",
+"Viel Sonne im Sommer, gemütliche Abende im Winter und schöne Überraschungen dazwischen.",
+"Deine Familie ist gesund und glücklich, und ihr habt viel Zeit füreinander.",
+"Der Konjunktiv II wird dein bester Freund: „Ich hätte gern ein wunderbares Jahr!“",
+"Jede Tür, an die du 2027 klopfst, öffnet sich für dich.",
+"Du triffst Menschen, die an dich glauben – und du glaubst an dich selbst.",
+"Ein Jahr voller kleiner Wunder: ein netter Nachbar, ein freier Parkplatz, ein Lächeln im Bus.",
+"2027 wird dein Jahr. Punkt.",
+"Möge dein Herz leicht sein und dein Kopf voller guter Pläne.",
+"Du träumst auf Deutsch – und am Morgen verstehst du jedes Wort.",
+"Viel Kraft für alles, was kommt, und viel Freude an allem, was schon da ist.",
+"Dein neues Zuhause fühlt sich jeden Tag ein bisschen mehr wie Zuhause an.",
+"Frieden – in der Welt, in deinem Herzen und in deinem Alltag.",
+"Das Wichtigste zum Schluss: Bleib so, wie du bist. Du bist wunderbar!"
+];
+const $=s=>document.querySelector(s);
+const app=$('#app'),stage=$('#stage'),go=$('#go'),hint=$('#hint'),card=$('#card'),wishEl=$('#wish');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let started=false,busy=false,lastIdx=-1;
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  go.querySelector('small').textContent='Dann klicke auf die Schneekugel';
+  hint.querySelector('p').textContent='Klicke auf die Kugel!';
+  hint.querySelector('span').textContent='…auf dem Handy kannst du sie auch schütteln';
+}
+
+/* ---- snow inside the globe ---- */
+const fc=$('#flakes'),fx=fc.getContext('2d');
+let FW=0,dpr=1;
+const P=[];
+const ground=x=>0.6-0.07*Math.cos(x*2.2);
+for(let i=0;i<150;i++){const x=Math.random()*1.8-.9;P.push({x,y:Math.random()<.55?ground(x):Math.random()*1.4-.8,vx:0,vy:0,r:.6+Math.random()*1.4,ph:Math.random()*6.28,rest:false});}
+P.forEach(p=>{if(p.y>=ground(p.x))p.rest=true});
+let energy=0;
+const fr=new ResizeObserver(()=>{dpr=Math.min(devicePixelRatio||1,2);FW=fc.clientWidth;fc.width=FW*dpr;fc.height=FW*dpr});fr.observe(fc);
+function agitate(){energy=1;P.forEach(p=>{p.rest=false;p.vx=(Math.random()-.5)*.09;p.vy=-(Math.random()*.08+.02)})}
+function stepGlobe(t){
+  fx.setTransform(dpr,0,0,dpr,0,0);fx.clearRect(0,0,FW,FW);
+  const R=FW/2;
+  energy*=.985;
+  for(const p of P){
+    if(!p.rest){
+      if(energy>.05){p.vx+=-p.y*energy*.004+(Math.random()-.5)*energy*.006;p.vy+=p.x*energy*.004+(Math.random()-.5)*energy*.006}
+      p.vy+=.00035;p.vx*=.975;p.vy*=.975;
+      const term=.0025+p.r*.0012;if(energy<.3&&p.vy>term)p.vy=term;
+      p.x+=p.vx+Math.sin(t*.001+p.ph)*.0007;p.y+=p.vy;
+      const d=Math.hypot(p.x,p.y);
+      if(d>.95){p.x*=.95/d;p.y*=.95/d;p.vx*=-.4;p.vy*=-.4}
+      const g=ground(p.x);
+      if(p.y>=g&&energy<.25&&p.vy>=0){p.y=g+Math.random()*.03;p.rest=true}
+    }
+    fx.globalAlpha=p.rest?.85:.95;
+    fx.beginPath();fx.arc(R+p.x*R,R+p.y*R,p.r*FW/260,0,6.283);fx.fillStyle='#fff';fx.fill();
+  }
+  fx.globalAlpha=1;
+}
+
+/* ---- sky snow ---- */
+const sc=$('#sky'),sx=sc.getContext('2d');
+let SW=0,SH=0;
+const S=[];
+function sizeSky(){const d=Math.min(devicePixelRatio||1,2);SW=innerWidth;SH=innerHeight;sc.width=SW*d;sc.height=SH*d;sx.setTransform(d,0,0,d,0,0)}
+sizeSky();addEventListener('resize',sizeSky);
+for(let i=0;i<90;i++)S.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,s:Math.random()*.4+.2,ph:Math.random()*6.28});
+function stepSky(t){
+  sx.clearRect(0,0,SW,SH);sx.fillStyle='#fff';
+  for(const f of S){
+    f.y+=f.s*.0012*(1+energy*3);if(f.y>1.02){f.y=-.02;f.x=Math.random()}
+    const x=(f.x+Math.sin(t*.0006+f.ph)*.02)*SW;
+    sx.globalAlpha=.25+f.r*.18;sx.beginPath();sx.arc(x,f.y*SH,f.r,0,6.283);sx.fill();
+  }
+}
+function loop(t){stepGlobe(t);if(!reduce)stepSky(t);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ---- shake ---- */
+function pick(){let i;do{i=Math.floor(Math.random()*WISHES.length)}while(i===lastIdx&&WISHES.length>1);lastIdx=i;return WISHES[i]}
+function shake(){
+  if(busy)return;busy=true;
+  if(!started)begin();
+  card.classList.remove('on');hint.hidden=true;app.classList.remove('revealed');
+  app.classList.remove('shaking');void stage.offsetWidth;app.classList.add('shaking');
+  agitate();
+  try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(e){}
+  setTimeout(()=>{
+    wishEl.textContent=pick();
+    card.classList.add('on');app.classList.add('revealed');
+    setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'nearest'}),500);
+    app.classList.remove('shaking');
+    setTimeout(()=>busy=false,900);
+  },1800);
+}
+let lx=null,ly,lz,lastShake=0;
+function onMotion(e){
+  const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+  if(lx!==null){
+    const d=Math.abs(a.x-lx)+Math.abs(a.y-ly)+Math.abs(a.z-lz);
+    const now=Date.now();
+    if(d>28&&now-lastShake>2500&&started){lastShake=now;shake()}
+  }
+  lx=a.x;ly=a.y;lz=a.z;
+}
+async function begin(){
+  if(started)return;started=true;
+  app.classList.add('started');
+  go.hidden=true;hint.hidden=false;hint.classList.add('fade');
+  try{
+    if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
+      const r=await DeviceMotionEvent.requestPermission();if(r!=='granted')return;
+    }
+    addEventListener('devicemotion',onMotion);
+  }catch(e){}
+}
+go.addEventListener('click',begin);
+stage.addEventListener('click',shake);
+stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();shake()}});
+$('#again').addEventListener('click',shake);
+}
+</script>
+</body>
+</html>

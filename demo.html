@@ -205,7 +205,9 @@ requestAnimationFrame(loop);
 const bgm=$('#bgm'),sndBtn=$('#snd');let musicOn=true;
 try{musicOn=localStorage.getItem('snowglobe-music')!=='off'}catch(e){}
 bgm.volume=.28;
-function startMusic(){try{bgm.muted=!musicOn;const p=bgm.play();if(p&&p.then)p.then(()=>{sndBtn.hidden=false;sndBtn.classList.toggle('muted',!musicOn)}).catch(()=>{})}catch(e){}}
+let actx=null,gain=null;
+function startMusic(){try{if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(AC){actx=new AC();const src=actx.createMediaElementSource(bgm);gain=actx.createGain();gain.gain.value=.3;src.connect(gain);gain.connect(actx.destination);bgm.volume=1}}if(actx&&actx.state==='suspended')actx.resume();}catch(e){}
+ try{bgm.muted=!musicOn;const p=bgm.play();if(p&&p.then)p.then(()=>{sndBtn.hidden=false;sndBtn.classList.toggle('muted',!musicOn)}).catch(()=>{})}catch(e){}}
 sndBtn.addEventListener('click',()=>{musicOn=!musicOn;bgm.muted=!musicOn;if(musicOn)bgm.play().catch(()=>{});sndBtn.classList.toggle('muted',!musicOn);sndBtn.setAttribute('aria-label',musicOn?'Musik aus':'Musik an');
   try{localStorage.setItem('snowglobe-music',musicOn?'on':'off')}catch(e){}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(started)bgm.play().catch(()=>{})});
